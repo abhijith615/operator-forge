@@ -23,3 +23,5 @@ next-env.d.ts
 # supply it locally or point NEXT_PUBLIC_HANDOVER_VIDEO_URL at a hosted copy.
 public/handover.mp4
 *.mp4
+# Small web-sized clips that ship with a page.
+!public/bootcamp/founder.mp4

@@ -6,6 +6,7 @@ import { BootcampHeader } from "@/components/bootcamp/bootcamp-header";
 import { Icon, MentorCard, StatCard, Step, WeekCard } from "@/components/bootcamp/cards";
 import { CTAButton } from "@/components/bootcamp/cta-button";
 import { Faq } from "@/components/bootcamp/faq";
+import { FounderVideo } from "@/components/bootcamp/founder-video";
 import { PlaceholderWarning } from "@/components/bootcamp/placeholder-warning";
 import { Reveal } from "@/components/bootcamp/reveal";
 import { CONTAINER, HAIRLINE, Headline, MUTED, Section } from "@/components/bootcamp/section";
@@ -40,7 +41,16 @@ function faqJsonLd() {
 const title = (id: string) => `${id}-title`;
 
 export default function OperatorBootcampPage() {
-  const { hero, proof, fit, curriculum, method, simulation, pathway, mentors, fee, admissions, faq, final, footer } = BOOTCAMP;
+  const { hero, founder, proof, fit, curriculum, method, simulation, pathway, mentors, fee, admissions, faq, final, footer } = BOOTCAMP;
+
+  const founderPoints = founder.points.map((point) => (
+    <li key={point} className="flex gap-3 text-[17px] leading-snug">
+      <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-ember-500">
+        <Icon name="yes" className="size-3.5" />
+      </span>
+      {point}
+    </li>
+  ));
 
   return (
     <div className="min-h-dvh bg-[#FAFAF7] text-[#111111] antialiased">
@@ -52,59 +62,105 @@ export default function OperatorBootcampPage() {
 
       <main id="main">
         {/* ── 4.1 Hero ─────────────────────────────────────────────────── */}
-        <section id={hero.id} aria-labelledby={title(hero.id)} className="scroll-mt-16 pt-6 pb-16 md:pt-16 md:pb-24">
+        <section id={hero.id} aria-labelledby={title(hero.id)} className="relative isolate scroll-mt-16 overflow-hidden bg-[#0A0C0F] pt-6 pb-[82vw] text-white sm:pb-20 md:pt-16 md:pb-24 lg:min-h-[46rem]">
+          {/* Decorative. Phones get the tall picture, set low so the team shows under the text; wider screens the wide one. Only one is downloaded. */}
+          <picture>
+            <source media="(min-width: 640px)" type="image/avif" srcSet="/bootcamp/hero-desktop.avif" />
+            <source media="(min-width: 640px)" srcSet="/bootcamp/hero-desktop.webp" />
+            <source type="image/avif" srcSet="/bootcamp/hero-mobile.avif" />
+            <img
+              src="/bootcamp/hero-mobile.webp"
+              alt=""
+              fetchPriority="high"
+              decoding="async"
+              className="absolute bottom-[-30vw] left-[-6%] -z-20 aspect-[941/1672] w-[112%] max-w-none object-cover max-sm:[mask-image:linear-gradient(transparent,#000_32%)] sm:inset-0 sm:aspect-auto sm:size-full sm:object-[62%_50%]"
+            />
+          </picture>
+          <div
+            aria-hidden
+            className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(8,10,13,0.5)_0%,rgba(8,10,13,0.5)_calc(100%-100vw),rgba(8,10,13,0.62)_calc(100%-84vw),rgba(8,10,13,0)_calc(100%-62vw))] sm:bg-[linear-gradient(90deg,rgba(8,10,13,0.92)_0%,rgba(8,10,13,0.82)_45%,rgba(8,10,13,0.6)_100%)] lg:bg-[linear-gradient(90deg,rgba(8,10,13,0.92)_0%,rgba(8,10,13,0.82)_32%,rgba(8,10,13,0.3)_60%,rgba(8,10,13,0)_85%)]"
+          />
           <div className={CONTAINER}>
             <div className="max-w-[52rem]">
-              <p className="inline-flex items-center gap-2 rounded-full border border-[#111111] px-3 py-1 text-[13px] font-semibold">
+              <p className="inline-flex items-center gap-2 rounded-full border border-white/45 bg-black/30 px-3 py-1 text-[13px] font-semibold">
                 <span aria-hidden className="size-2 rounded-full bg-ember-500 shadow-[0_0_0_3px_rgba(245,196,0,0.25)]" />
                 {hero.eyebrow}
               </p>
-              <p className="mt-6 hidden font-mono text-[12px] tracking-[0.18em] text-[#5C5C57] uppercase md:block">{hero.title}</p>
-              <Headline id={title(hero.id)} as="h1" parts={hero.h1} className="mt-4 max-[439px]:min-h-[3lh] md:mt-3" />
-              <p className={cn("mt-4 max-w-[34rem] text-[17px] leading-[1.55] md:mt-6 md:text-[19px]", MUTED)}>{hero.subhead}</p>
+              <p className="mt-6 hidden font-mono text-[12px] tracking-[0.18em] text-white/75 uppercase md:block">{hero.title}</p>
+              <Headline id={title(hero.id)} as="h1" dark parts={hero.h1} className="mt-4 max-[439px]:min-h-[3lh] md:mt-3" />
+              <p className="mt-4 max-w-[34rem] text-[17px] leading-[1.55] text-white/90 md:mt-6 md:text-[19px]">{hero.subhead}</p>
 
               {/* On phones the subhead and the button already say this; the space goes to the internship assurance. */}
               <ul className="mt-5 hidden gap-2 sm:flex sm:flex-wrap">
                 {hero.chips.map((chip) => (
-                  <li key={chip.label} className={cn("flex items-center gap-2 rounded-full border bg-white px-3 py-1.5 text-[14px] font-medium", HAIRLINE)}>
+                  <li key={chip.label} className="flex items-center gap-2 rounded-full border border-white/30 bg-black/40 px-3 py-1.5 text-[14px] font-medium">
                     <Icon name={chip.icon} className="size-4 shrink-0" />
                     {chip.label}
                   </li>
                 ))}
               </ul>
 
-              <p className="mt-5 flex max-w-[34rem] items-start gap-2 rounded-xl sm:mt-4 border border-ember-500 bg-ember-500/15 px-3 py-2 text-[14px] leading-snug text-[#111111]">
-                <Icon name="assured" className="mt-px size-[18px] shrink-0" />
+              <p className="mt-5 flex max-w-[34rem] items-start gap-2 rounded-xl border border-ember-500/80 bg-black/55 px-3 py-2 text-[14px] leading-snug text-white sm:mt-4">
+                <Icon name="assured" className="mt-px size-[18px] shrink-0 text-ember-500" />
                 <span>
-                  <strong className="font-bold">{hero.assurance.strong}</strong> {hero.assurance.rest}
+                  <strong className="font-bold text-ember-500">{hero.assurance.strong}</strong> {hero.assurance.rest}
                 </span>
               </p>
-              <p className="mt-2 flex max-w-[34rem] items-start gap-2 rounded-xl bg-[#111111] px-3 py-2 text-[14px] leading-snug text-white">
-                <Icon name="scholarship" className="mt-px size-[18px] shrink-0 text-ember-500" />
+              <p className="mt-2 flex max-w-[34rem] items-start gap-2 rounded-xl bg-white px-3 py-2 text-[14px] leading-snug text-[#111111]">
+                <Icon name="scholarship" className="mt-px size-[18px] shrink-0" />
                 <span>
-                  <strong className="font-bold text-ember-500">{hero.scholarship.strong}</strong> {hero.scholarship.rest}
+                  <strong className="font-bold">{hero.scholarship.strong}</strong> {hero.scholarship.rest}
                 </span>
               </p>
 
               <div className="mt-6 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-5">
-                <CTAButton label={hero.cta} location={hero.id} className="w-full sm:w-auto" />
+                <CTAButton label={hero.cta} location={hero.id} variant="onDark" className="w-full sm:w-auto" />
                 <AnchorLink
                   href={hero.secondary.href}
-                  className="hidden rounded-md text-[15px] font-semibold underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:outline-none sm:inline"
+                  className="hidden rounded-md text-[15px] font-semibold underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ember-500 focus-visible:outline-none sm:inline"
                 >
                   {hero.secondary.label}
                 </AnchorLink>
               </div>
-              <p className="mt-3 text-[14px] leading-snug font-medium text-[#111111]">{hero.microcopy}</p>
+              <p className="mt-3 text-[14px] leading-snug font-medium text-white">{hero.microcopy}</p>
               <AnchorLink
                 href={hero.secondary.href}
-                className="mt-3 inline-block rounded-md text-[15px] font-semibold underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:outline-none sm:hidden"
+                className="mt-3 inline-block rounded-md text-[15px] font-semibold underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ember-500 focus-visible:outline-none sm:hidden"
               >
                 {hero.secondary.label}
               </AnchorLink>
             </div>
           </div>
         </section>
+
+        {/* ── Section 1: the founder's video ───────────────────────────── */}
+        <Section id={founder.id} labelledBy={title(founder.id)}>
+          <div className="grid gap-10 md:grid-cols-12 md:items-center md:gap-8">
+            <div className="md:col-span-7">
+              <p className="font-mono text-[12px] tracking-[0.16em] text-[#5C5C57] uppercase">{founder.eyebrow}</p>
+              <Headline id={title(founder.id)} parts={founder.h2} className="mt-3" />
+              <p className={cn("mt-5 max-w-[36rem] text-[17px] leading-[1.6] md:text-[18px]", MUTED)}>{founder.lede}</p>
+              <ul className="mt-6 hidden max-w-[36rem] gap-4 md:grid">{founderPoints}</ul>
+              <p className="mt-7 hidden max-w-[36rem] text-[19px] leading-snug font-semibold tracking-[-0.015em] md:block">{founder.line}</p>
+              <div className="mt-7 hidden md:block">
+                <CTAButton label={founder.cta} location={founder.id} />
+              </div>
+            </div>
+            <figure className="md:col-span-5">
+              <FounderVideo src={founder.video.src} poster={founder.video.poster} title={founder.video.title} playLabel={founder.video.play} />
+              <figcaption className="mt-4 text-center">
+                <span className="block text-[15px] font-semibold">{founder.video.caption}</span>
+                <span className={cn("mt-0.5 block text-[13px]", MUTED)}>{founder.video.note}</span>
+              </figcaption>
+            </figure>
+            {/* On phones the video comes straight after the headline, and the details follow it. */}
+            <div className="md:hidden">
+              <ul className="grid gap-4">{founderPoints}</ul>
+              <p className="mt-7 text-[19px] leading-snug font-semibold tracking-[-0.015em]">{founder.line}</p>
+              <CTAButton label={founder.cta} location={founder.id} className="mt-7 w-full" />
+            </div>
+          </div>
+        </Section>
 
         {/* ── 4.2 Proof strip ──────────────────────────────────────────── */}
         <section id={proof.id} aria-labelledby={title(proof.id)} className="pb-16 md:pb-24">

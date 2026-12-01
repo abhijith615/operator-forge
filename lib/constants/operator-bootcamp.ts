@@ -149,6 +149,33 @@ export const BOOTCAMP = {
     microcopy: `Pay ${inr(FEE.advance)} to start. The remaining ${inr(FEE.afterPlacement)} only after you're placed.`,
   },
 
+  founder: {
+    id: "founder",
+    eyebrow: "From the founder",
+    h2: [
+      { text: "Build your " },
+      { text: "startup career.", em: true },
+    ] as Emphasised,
+    lede: "Do you want to join a high-growth startup in a non-tech role and solve real problems? This bootcamp is built for fresh graduates who do.",
+    points: [
+      "6 weeks of intensive online training: live sessions every morning, real problem-solving every afternoon",
+      "Live sessions with senior leaders and founders",
+      `Then a ${INTERNSHIP.months}-month paid startup internship, with the opportunity to convert it into a full-time role`,
+      `Only ${SEATS} seats. Selection by interview`,
+    ],
+    line: "It is not for everyone. It is for highly ambitious graduates who want to learn, take on challenges and achieve big things in their career.",
+    cta: "Apply now",
+    video: {
+      src: "/bootcamp/founder.mp4",
+      poster: "/bootcamp/founder-poster.webp",
+      title:
+        "Abhijith Vijay, Founder of Operator Forge, on the Startup Operator Bootcamp",
+      play: "Play video",
+      caption: "Abhijith Vijay, Founder, Operator Forge",
+      note: "36 seconds · Malayalam, with captions",
+    },
+  },
+
   proof: {
     id: "proof",
     heading: "The bootcamp in numbers",
