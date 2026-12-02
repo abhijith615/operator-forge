@@ -187,7 +187,7 @@ export default function OperatorBootcampPage() {
             <Headline id={title(mentors.id)} parts={mentors.h2} />
             <p className={cn("mt-5 max-w-[40rem] text-[17px] leading-[1.6] md:text-[18px]", MUTED)}>{mentors.sub}</p>
           </Reveal>
-          <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
+          <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {MENTORS.map((mentor, index) => (
               <li key={`${mentor.name}-${mentor.role}`}>
                 <Reveal delay={(index % 5) * 60} className="h-full">

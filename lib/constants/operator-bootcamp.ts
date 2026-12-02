@@ -68,9 +68,27 @@ export const MENTORS: Mentor[] = [
   },
   {
     name: "Sabarish V",
-    role: "Product Manager @ PayU",
+    role: "Senior Product Manager @ PayU",
     background: ["Ex-Swiggy", "Ex-Paytm", "IIM Calcutta"],
     photo: "/bootcamp/mentors/sabarish-v.webp",
+  },
+  {
+    name: "Arun Menon",
+    role: "Finance Manager @ AWS",
+    background: ["Ex-J.P. Morgan", "IIM Kozhikode"],
+    photo: "/bootcamp/mentors/arun-menon.webp",
+  },
+  {
+    name: "Athul Sudheesh",
+    role: "Learning Scientist @ Pearson",
+    background: ["Psychometrics", "PhD, UT Dallas"],
+    photo: "/bootcamp/mentors/athul-sudheesh.webp",
+  },
+  {
+    name: "Aayushi Joshi",
+    role: "I-O Psychologist @ MakiPeople",
+    background: ["Business Psychologist", "MS, Missouri S&T"],
+    photo: "/bootcamp/mentors/aayushi-joshi.webp",
   },
   {
     name: "Abhijith P Vijay",
@@ -370,7 +388,7 @@ export const BOOTCAMP = {
       { text: "Learn from people who've " },
       { text: "done the work.", em: true },
     ] as Emphasised,
-    sub: "Founders, operators and product leaders from Swiggy, Unacademy, Truecaller, Paytm, PayU and FTI Consulting.",
+    sub: "Founders, operators and learning scientists from Swiggy, Unacademy, Truecaller, Paytm, PayU, AWS, J.P. Morgan, FTI Consulting and Pearson.",
   },
 
   simulation: {
