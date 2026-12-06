@@ -79,12 +79,6 @@ export const MENTORS: Mentor[] = [
     photo: "/bootcamp/mentors/arun-menon.webp",
   },
   {
-    name: "Athul Sudheesh",
-    role: "Learning Scientist @ Pearson",
-    background: ["Psychometrics", "PhD, UT Dallas"],
-    photo: "/bootcamp/mentors/athul-sudheesh.webp",
-  },
-  {
     name: "Aayushi Joshi",
     role: "I-O Psychologist @ MakiPeople",
     background: ["Business Psychologist", "MS, Missouri S&T"],
@@ -388,7 +382,7 @@ export const BOOTCAMP = {
       { text: "Learn from people who've " },
       { text: "done the work.", em: true },
     ] as Emphasised,
-    sub: "Founders, operators and learning scientists from Swiggy, Unacademy, Truecaller, Paytm, PayU, AWS, J.P. Morgan, FTI Consulting and Pearson.",
+    sub: "Founders, operators and experts from Swiggy, Unacademy, Truecaller, Paytm, PayU, AWS, J.P. Morgan and FTI Consulting.",
   },
 
   simulation: {
