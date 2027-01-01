@@ -588,3 +588,124 @@ export function WatchIntro({ className, label }: { className?: string; label: st
     </>
   );
 }
+
+/* ─── Curriculum PDF ────────────────────────────────────────────────────── */
+
+function trackCustom(event: string, params: Record<string, unknown>): void {
+  const w = window as unknown as TrackingWindow;
+  try {
+    if (typeof w.fbq === "function") w.fbq("trackCustom", event, params);
+    if (typeof w.gtag === "function") w.gtag("event", event, params);
+    else if (Array.isArray(w.dataLayer)) w.dataLayer.push({ event, ...params });
+  } catch {
+    // Analytics must never break a click.
+  }
+}
+
+export function CurriculumLink({ location, className }: { location: string; className?: string }) {
+  return (
+    <a
+      href={PLAYBOOK.curriculumPdf}
+      target="_blank"
+      rel="noopener"
+      onClick={() => trackCustom("curriculum_download", { location, product: "startup_job_playbook" })}
+      className={className}
+    >
+      <svg viewBox="0 0 20 20" aria-hidden className="size-[18px] shrink-0" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+        <path d="M10 3v10m0 0l-4-4m4 4l4-4M4 16h12" />
+      </svg>
+      {PLAYBOOK.curriculumLabel}
+    </a>
+  );
+}
+
+/* ─── Job-search doctor ─────────────────────────────────────────────────── */
+
+export function JobDoctor() {
+  const d = PLAYBOOK.doctor;
+  const [picked, setPicked] = React.useState<string | null>(null);
+  const item = d.items.find((entry) => entry.id === picked) ?? null;
+  const reportRef = React.useRef<HTMLDivElement>(null);
+
+  const pick = (id: string) => {
+    setPicked(id);
+    // On phones the report sits below the list: bring it up so the answer is seen.
+    const report = reportRef.current;
+    if (report && report.getBoundingClientRect().top > window.innerHeight * 0.55) {
+      const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: report.getBoundingClientRect().top + window.scrollY - 16, behavior: smooth ? "smooth" : "auto" });
+    }
+    trackCustom("doctor_pick", { problem: id, product: "startup_job_playbook" });
+  };
+
+  return (
+    <div className="mt-8 grid gap-5 md:grid-cols-[1fr_1.1fr] md:items-start md:gap-8">
+      <div className="grid gap-2.5" role="group" aria-label={d.sub}>
+        {d.items.map((entry) => {
+          const on = entry.id === picked;
+          return (
+            <button
+              key={entry.id}
+              type="button"
+              aria-pressed={on}
+              onClick={() => pick(entry.id)}
+              className={cn(
+                "flex items-center justify-between gap-3 rounded-[18px] border-2 border-[#0B0B09] px-4 py-3.5 text-left text-[16px] leading-snug font-bold transition-[transform,background-color,box-shadow] duration-200 active:translate-y-[2px]",
+                on ? "bg-[#0B0B09] text-[#FFC21A] shadow-none" : "bg-[#FAF5EA] text-[#0B0B09] shadow-[0_4px_0_#0B0B09]",
+              )}
+            >
+              {entry.label}
+              <span aria-hidden className={cn("grid size-7 shrink-0 place-items-center rounded-full text-[15px]", on ? "bg-[#FFC21A] text-[#0B0B09]" : "bg-[#0B0B09] text-[#FFC21A]")}>
+                {on ? "✓" : "+"}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div
+        ref={reportRef}
+        role="status"
+        aria-live="polite"
+        className="min-h-[17rem] rounded-[26px] border-2 border-[#0B0B09] bg-[#0B0B09] p-5 text-white shadow-[6px_6px_0_rgba(11,11,9,0.25)] md:sticky md:top-6 md:p-7"
+      >
+        {item ? (
+          <div key={item.id} className="pb-fade-in">
+            <p className="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#FFC21A] uppercase">{d.reportLabel}</p>
+            <p className="mt-2 text-[15px] text-white/60">“{item.label}”</p>
+            <p className="mt-3 text-[18px] leading-snug font-semibold">{item.diagnosis}</p>
+            <p className="mt-5 font-mono text-[11px] font-semibold tracking-[0.2em] text-white/55 uppercase">{d.fixLabel}</p>
+            <ul className="mt-2 grid gap-2">
+              {item.modules.map((n) => {
+                const mod = PLAYBOOK.modules.items[n - 1]!;
+                return (
+                  <li key={n} className="rounded-2xl bg-[#FFC21A] px-4 py-3 text-[#0B0B09]">
+                    <span className="font-mono text-[11px] font-bold tracking-[0.14em]">MODULE {String(n).padStart(2, "0")}</span>
+                    <span className="block text-[17px] leading-tight font-black tracking-[-0.02em]">{mod.title}</span>
+                    <span className="mt-1 block text-[14px] leading-snug">
+                      <b>{PLAYBOOK.modules.outcomeLabel}:</b> {mod.outcome}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+            <EnrollLink
+              location={`doctor-${item.id}`}
+              useOffer
+              className="mt-5 flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-[#FFC21A] text-[16px] font-extrabold text-[#0B0B09] transition-transform active:translate-y-[2px]"
+            >
+              {d.cta} — {inr(PLAYBOOK.price)} <span aria-hidden>→</span>
+            </EnrollLink>
+          </div>
+        ) : (
+          <div className="grid h-full min-h-[14rem] place-items-center text-center">
+            <p className="max-w-[16rem] text-[17px] leading-snug text-white/70">
+              <span aria-hidden className="mb-3 block text-[34px]">☝</span>
+              {d.prompt}
+            </p>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

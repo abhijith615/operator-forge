@@ -46,6 +46,76 @@ export const PLAYBOOK = {
   /** YouTube id of the course introduction. Null hides the Watch button. */
   introVideoId: null as string | null,
 
+  /** The 2-page course curriculum, linked from the hero and the modules. */
+  curriculumPdf: "/playbook/startup-job-playbook-curriculum.pdf",
+  curriculumLabel: "Download curriculum (PDF)",
+
+  /**
+   * The reassurance row under every Enroll button. Only true statements:
+   * `checkout` is added automatically once `paymentUrl` is set, and a refund
+   * line belongs here only once there is a written refund rule.
+   */
+  trust: {
+    checkout: "Secure Razorpay checkout",
+    items: ["One-time payment", "Self-paced, in Malayalam", "Weekend live Q&A"],
+  },
+
+  /** "Job-search doctor": tap a problem, see the diagnosis and the modules that fix it. */
+  doctor: {
+    eyebrow: "Free tool · Job-search doctor",
+    h2a: "What's holding your",
+    h2em: "job search back?",
+    sub: "Tap your problem. See what's going wrong, and the exact modules that fix it.",
+    prompt: "Tap a problem above to see your fix",
+    reportLabel: "Your diagnosis",
+    fixLabel: "The modules that fix it",
+    cta: "Fix it with the Playbook",
+    items: [
+      {
+        id: "role",
+        label: "I don't know which role suits me",
+        diagnosis:
+          "You're applying without a target. Shortlist two roles that fit your degree, experience and interests, and every application after that gets sharper.",
+        modules: [1],
+      },
+      {
+        id: "shortlist",
+        label: "I apply on LinkedIn and Naukri but never get shortlisted",
+        diagnosis:
+          "Portals put you in a pile of hundreds. Find startups beyond the portals, then position your resume for each role instead of sending the same one everywhere.",
+        modules: [2, 4],
+      },
+      {
+        id: "experience",
+        label: "I have no relevant experience",
+        diagnosis:
+          "Past experience isn't the only proof. A short, company-specific Proof of Work project shows a startup what you can do before they hire you.",
+        modules: [4],
+      },
+      {
+        id: "reach",
+        label: "I don't know how to approach founders",
+        diagnosis:
+          "Startups often hire through founders and hiring managers, not portals. Find the people who decide, reach them with professional messages, and follow up.",
+        modules: [3],
+      },
+      {
+        id: "startups",
+        label: "I don't know which startups to target",
+        diagnosis:
+          "Funding news, startup databases and founder posts show who is growing and hiring. Build a researched list before you apply anywhere.",
+        modules: [2],
+      },
+      {
+        id: "interview",
+        label: "I get interview calls but don't clear them",
+        diagnosis:
+          "Startup interviews test how you think about real business problems. Prepare for each round with cases, guesstimates and AI mock interviews.",
+        modules: [5],
+      },
+    ],
+  },
+
   meta: {
     title: "The Startup Job Playbook · Land a non-tech startup job | Operator Forge",
     description:
@@ -66,6 +136,7 @@ export const PLAYBOOK = {
     cta: "Enroll Now",
     watch: "Watch Course Introduction",
     audience: "Designed for fresh graduates and early-career professionals with 0–5 years of experience.",
+    credit: { prefix: "Taught by", name: "Abhijith Vijay", line: "NIT Calicut · Ex-BPCL · 11+ yrs in business operations" },
   },
 
   ticker: ["Stop applying randomly", "Start getting noticed", "Find the right role", "Reach the right people", "Show what you can do"],

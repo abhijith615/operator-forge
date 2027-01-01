@@ -7,8 +7,10 @@ import { Marquee } from "@/components/motion/marquee";
 import { MetaPixelEvent } from "@/components/offer/meta-pixel";
 import {
   Counter,
+  CurriculumLink,
   DiscountPopup,
   EnrollLink,
+  JobDoctor,
   OfferBanner,
   OfferStrip,
   PinCard,
@@ -130,6 +132,24 @@ function Bands() {
   );
 }
 
+/**
+ * The reassurance line under an Enroll button. Only true statements: the
+ * secure-checkout item appears once a Razorpay payment link is set.
+ */
+function Trust({ tone, className }: { tone: "dark" | "light"; className?: string }) {
+  const items = [...(P.paymentUrl ? [P.trust.checkout] : []), ...P.trust.items];
+  return (
+    <ul className={cn("flex flex-wrap gap-x-3 gap-y-1 text-[13px] font-semibold", tone === "dark" ? "text-white/70" : "text-[#4A4436]", className)}>
+      {items.map((item) => (
+        <li key={item} className="flex items-center gap-1.5">
+          <Check className={cn("size-3", tone === "dark" ? "text-[#FFC21A]" : "text-[#0B0B09]")} />
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /* ─── Page ──────────────────────────────────────────────────────────────── */
 
 export default function StartupJobPlaybookPage() {
@@ -222,10 +242,23 @@ export default function StartupJobPlaybookPage() {
                   {hero.priceNote}
                 </p>
               </div>
-              <WatchIntro
-                label={hero.watch}
-                className="mt-4 inline-flex items-center gap-3 rounded-full py-1 pr-3 text-[15px] font-semibold underline-offset-4 hover:underline"
-              />
+              <Trust tone="dark" className="mt-4" />
+              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+                <WatchIntro
+                  label={hero.watch}
+                  className="inline-flex items-center gap-3 rounded-full py-1 pr-3 text-[15px] font-semibold underline-offset-4 hover:underline"
+                />
+                <CurriculumLink location="hero" className="inline-flex items-center gap-2 py-1 text-[15px] font-semibold text-white underline decoration-[#FFC21A] decoration-2 underline-offset-[5px]" />
+              </div>
+
+              {/* Who teaches it, in the first screen: the credential is the proof we have. */}
+              <div className="mt-6 flex items-center gap-3 rounded-2xl border border-white/12 bg-black/45 p-2.5 pr-4 backdrop-blur-sm sm:inline-flex">
+                <Image src="/playbook/instructor.webp" alt="" width={96} height={96} className="size-12 shrink-0 rounded-xl object-cover" />
+                <p className="text-[14px] leading-snug">
+                  <span className="text-white/65">{hero.credit.prefix}</span> <b className="font-bold">{hero.credit.name}</b>
+                  <span className="block text-[13px] font-semibold text-[#FFC21A]">{hero.credit.line}</span>
+                </p>
+              </div>
               <p className="mt-5 max-w-[30rem] text-[14px] leading-snug text-white/70">{hero.audience}</p>
             </div>
           </div>
@@ -291,6 +324,20 @@ export default function StartupJobPlaybookPage() {
           </div>
         </StackSection>
 
+        {/* ── Job-search doctor ──────────────────────────────────────── */}
+        <StackSection className={cn(CARD, PAD, "bg-[#FFC21A]")} labelledBy="doctor-title">
+          <div className={WRAP}>
+            <Reveal>
+              <p className={cn(EYEBROW, "inline-block rounded-full bg-[#0B0B09] px-3 py-1 text-[11px] text-[#FFC21A]")}>{P.doctor.eyebrow}</p>
+              <h2 id="doctor-title" className={cn(H2, "mt-4")}>
+                {P.doctor.h2a} <Em>{P.doctor.h2em}</Em>
+              </h2>
+              <p className="mt-4 max-w-[30rem] text-[18px] leading-snug font-semibold">{P.doctor.sub}</p>
+            </Reveal>
+            <JobDoctor />
+          </div>
+        </StackSection>
+
         {/* ── Comparison ─────────────────────────────────────────────── */}
         <StackSection className={cn(CARD, PAD, "pb-grain bg-[#0B0B09] text-white")} labelledBy="compare-title">
           <div className={WRAP}>
@@ -336,7 +383,10 @@ export default function StartupJobPlaybookPage() {
 
             <Reveal className="mt-12 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
               <p className="max-w-[32rem] text-[18px] leading-snug text-white/80">{compare.note}</p>
-              <CTA label={compare.cta} location="compare" className="w-full md:w-auto" />
+              <div className="md:text-right">
+                <CTA label={compare.cta} location="compare" className="w-full md:w-auto" />
+                <Trust tone="dark" className="mt-3 md:justify-end" />
+              </div>
             </Reveal>
           </div>
         </StackSection>
@@ -452,8 +502,10 @@ export default function StartupJobPlaybookPage() {
               ))}
             </ol>
 
-            <Reveal className="mt-12 flex justify-center">
+            <Reveal className="mt-12 flex flex-col items-center gap-4">
               <CTA label={modules.cta} location="modules" className="w-full md:w-auto" />
+              <Trust tone="dark" className="justify-center" />
+              <CurriculumLink location="modules" className="mt-1 inline-flex items-center gap-2 py-1 text-[15px] font-semibold text-white underline decoration-[#FFC21A] decoration-2 underline-offset-[5px]" />
             </Reveal>
           </div>
         </StackSection>
@@ -711,6 +763,7 @@ export default function StartupJobPlaybookPage() {
                 </ul>
                 <OfferStrip />
                 <CTA label={pricing.cta} location="pricing" tone="light" className="mt-5 w-full" />
+                <Trust tone="light" className="mt-3 justify-center" />
               </div>
             </Reveal>
             <p className="mt-8 text-center text-[16px] leading-snug text-white/75 md:hidden">{pricing.line}</p>
@@ -764,7 +817,10 @@ export default function StartupJobPlaybookPage() {
                 <p className="text-[26px] leading-tight font-black tracking-[-0.03em] md:text-[34px]">{final.name}</p>
                 <p className="pb-serif mt-2 text-[20px] leading-snug italic text-white/80 md:text-[24px]">{final.tagline}</p>
               </div>
-              <CTA label={final.cta} location="final" className="mt-6 w-full md:mt-0 md:w-auto md:shrink-0" />
+              <div className="mt-6 md:mt-0 md:shrink-0">
+                <CTA label={final.cta} location="final" className="w-full md:w-auto" />
+                <Trust tone="dark" className="mt-3 justify-center md:justify-start" />
+              </div>
             </Reveal>
 
             <footer className="mt-14 flex flex-col gap-4 border-t-2 border-[#0B0B09]/20 pt-6 text-[14px] font-medium md:flex-row md:items-center md:justify-between">
