@@ -1,0 +1,108 @@
+/* The Startup Job Playbook landing page. Every class is prefixed pb- so nothing here leaks into the rest of the site. */
+
+.pb-serif {
+  font-family: var(--font-pb-serif), Georgia, "Times New Roman", serif;
+}
+
+/* A faint dot grid on the beige sections. */
+.pb-dots {
+  background-image: radial-gradient(rgba(11, 11, 9, 0.09) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+}
+
+/* Film grain on the black sections, drawn inline so it costs no request. */
+.pb-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.07;
+  border-radius: inherit;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Yellow highlighter behind a phrase. */
+.pb-mark {
+  background-image: linear-gradient(transparent 58%, #ffc21a 58%, #ffc21a 92%, transparent 92%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.pb-noscroll {
+  scrollbar-width: none;
+}
+.pb-noscroll::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes pb-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes pb-pop {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pb-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+}
+@keyframes pb-live {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 0 10px rgba(255, 59, 48, 0);
+  }
+}
+@keyframes pb-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--pb-rot, 0deg));
+  }
+  50% {
+    transform: translateY(-6px) rotate(var(--pb-rot, 0deg));
+  }
+}
+
+.pb-fade-in {
+  animation: pb-fade 0.3s ease-out both;
+}
+.pb-pop-in {
+  animation: pb-pop 0.5s cubic-bezier(0.2, 0.9, 0.25, 1.15) both;
+}
+.pb-nudge {
+  animation: pb-nudge 1.4s ease-in-out infinite;
+}
+.pb-live {
+  animation: pb-live 1.6s ease-out infinite;
+}
+.pb-float {
+  animation: pb-float 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pb-fade-in,
+  .pb-pop-in,
+  .pb-nudge,
+  .pb-live,
+  .pb-float {
+    animation: none;
+  }
+}
