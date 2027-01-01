@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
-import { Reveal } from "@/components/bootcamp/reveal";
 import { LogoMark } from "@/components/brand/logo";
 import { Marquee } from "@/components/motion/marquee";
 import { MetaPixelEvent } from "@/components/offer/meta-pixel";
@@ -13,6 +12,7 @@ import {
   OfferBanner,
   OfferStrip,
   PinCard,
+  Rise as Reveal,
   StackSection,
   StickyBar,
   WatchIntro,
@@ -61,7 +61,7 @@ function jsonLd() {
 
 const WRAP = "mx-auto w-full max-w-6xl px-4 sm:px-6";
 /** Every section after the hero: rounded top, tucked under the one before, shadow cast upwards. */
-const CARD = "-mt-8 rounded-t-[32px] shadow-[0_-28px_60px_-24px_rgba(0,0,0,0.55)] md:-mt-12 md:rounded-t-[52px]";
+const CARD = "-mt-12 rounded-t-[32px] shadow-[0_-28px_60px_-24px_rgba(0,0,0,0.55)] md:rounded-t-[52px]";
 const PAD = "pt-16 pb-24 md:pt-24 md:pb-32";
 const H2 = "text-[clamp(2.35rem,9.6vw,4.6rem)] leading-[0.98] font-black tracking-[-0.045em]";
 const EYEBROW = "font-mono text-[12px] font-semibold tracking-[0.2em] uppercase";
@@ -149,7 +149,7 @@ export default function StartupJobPlaybookPage() {
 
       <main id="main">
         {/* ── Hero ───────────────────────────────────────────────────── */}
-        <StackSection id="top" className="pb-grain overflow-hidden bg-[#0B0B09] text-white" labelledBy="hero-title">
+        <StackSection first id="top" className="pb-grain overflow-hidden bg-[#0B0B09] text-white" labelledBy="hero-title">
           <OfferBanner />
           <header className={cn(WRAP, "relative z-20 flex items-center justify-between py-4")}>
             <Link href="/" prefetch={false} className="flex items-center gap-2.5 rounded-md focus-visible:ring-2 focus-visible:ring-[#FFC21A] focus-visible:outline-none">
@@ -742,7 +742,7 @@ export default function StartupJobPlaybookPage() {
         </StackSection>
 
         {/* ── Final ──────────────────────────────────────────────────── */}
-        <StackSection last className={cn(CARD, "bg-[#FFC21A] pt-16 pb-36 md:pt-24 md:pb-40")} labelledBy="final-title">
+        <StackSection className={cn(CARD, "bg-[#FFC21A] pt-16 pb-36 md:pt-24 md:pb-40")} labelledBy="final-title">
           <div className={WRAP}>
             <Reveal>
               <h2 id="final-title" className="text-[clamp(2.3rem,9.5vw,5.2rem)] leading-[0.98] font-black tracking-[-0.045em]">

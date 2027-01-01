@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 
 import { Marquee } from "@/components/motion/marquee";
 import { PLAYBOOK, enrollUrl } from "@/lib/constants/playbook";
@@ -92,79 +91,132 @@ export function EnrollLink({
 /* ─── Stacked sections ──────────────────────────────────────────────────── */
 
 /**
- * A section the next one slides up over.
+ * The height of the smallest viewport (phone address bar showing), measured
+ * once. On phones the bar shows and hides while scrolling, which changes
+ * innerHeight mid-scroll; anything positioned from innerHeight then jumps.
+ * `100svh` does not move, so positions built on it stay put.
+ */
+function stableViewportHeight(): number {
+  const probe = document.createElement("div");
+  probe.style.cssText = "position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none";
+  document.body.appendChild(probe);
+  const height = probe.offsetHeight || window.innerHeight;
+  probe.remove();
+  return height;
+}
+
+/**
+ * "static" until mounted, then "hidden" if the element starts below the
+ * fold, then "shown" once its top comes within reach of the screen.
  *
- * Each section is sticky, pinned by its bottom edge: it scrolls normally
- * until its last line is on screen, then holds still while the following
- * section is pulled up over it, dimming and easing back as it is covered.
- * No content is ever hidden, whatever the section's height.
+ * Watched by an IntersectionObserver and, as a backstop, by scroll position:
+ * a fast fling or a jump can carry an element from below the screen to above
+ * it without it ever intersecting, and it must not be left hidden.
+ */
+function useArrival(ref: React.RefObject<HTMLElement | null>, skip = false): "static" | "hidden" | "shown" {
+  const [state, setState] = React.useState<"static" | "hidden" | "shown">("static");
+  React.useEffect(() => {
+    const element = ref.current;
+    if (!element || skip || typeof IntersectionObserver === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (element.getBoundingClientRect().top < window.innerHeight * 0.96) return;
+    setState("hidden");
+    let done = false;
+    const show = () => {
+      if (done) return;
+      done = true;
+      setState("shown");
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
+    const onScroll = () => {
+      if (element.getBoundingClientRect().top < window.innerHeight * 0.96) show();
+    };
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) show();
+      },
+      { rootMargin: "0px 0px -4% 0px" },
+    );
+    observer.observe(element);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [ref, skip]);
+  return state;
+}
+
+/** Content that fades and lifts in as it arrives. */
+export function Rise({ children, className, delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
+  const ref = React.useRef<HTMLDivElement>(null);
+  const state = useArrival(ref);
+  return (
+    <div
+      ref={ref}
+      style={state === "shown" && delay ? { transitionDelay: `${delay}ms` } : undefined}
+      className={cn(
+        state !== "static" && "transition-[opacity,translate] duration-500 ease-out",
+        state === "hidden" && "translate-y-3 opacity-0",
+        className,
+      )}
+    >
+      {children}
+    </div>
+  );
+}
+
+/**
+ * A page section that is pulled up into place as it arrives.
+ *
+ * Sections stay in normal document flow: nothing is pinned, so there are no
+ * layers to stack up or tear on phones. Each section after the hero waits
+ * slightly lowered and narrowed, tucked under the rounded edge of the one
+ * before, and rises into place the first time its top reaches the screen.
+ * It moves by no more than the overlap between sections, so a gap can never
+ * open. Sections already on screen at load, and reduced motion, skip it.
  */
 export function StackSection({
   id,
   className,
   children,
   labelledBy,
-  last = false,
+  first = false,
 }: {
   id?: string;
   className?: string;
   children: React.ReactNode;
   labelledBy?: string;
-  /** The final section has nothing sliding over it, so it is not pinned. */
-  last?: boolean;
+  /** The hero: already on screen, never animated. */
+  first?: boolean;
 }) {
   const ref = React.useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
-  const [top, setTop] = React.useState<number | null>(null);
-
-  React.useEffect(() => {
-    const element = ref.current;
-    if (!element || last) return;
-    const measure = () => setTop(Math.min(0, window.innerHeight - element.offsetHeight));
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(element);
-    window.addEventListener("resize", measure);
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("resize", measure);
-    };
-  }, [last]);
-
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["end end", "end start"] });
-  const shade = useTransform(scrollYProgress, [0, 1], [0, 0.55]);
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 0.93]);
-  const animate = !reduce && !last && top !== null;
+  const state = useArrival(ref, first);
 
   return (
-    <motion.section
+    <section
       ref={ref}
       id={id}
       aria-labelledby={labelledBy}
-      style={{
-        top: top ?? undefined,
-        position: !last && top !== null ? "sticky" : "relative",
-        scale: animate ? scale : 1,
-        transformOrigin: "50% 0%",
-      }}
-      className={cn("relative isolate", className)}
+      className={cn(
+        "relative isolate origin-top",
+        state !== "static" && "transition-transform duration-[900ms] ease-[cubic-bezier(.16,1,.3,1)]",
+        state === "hidden" && "translate-y-12 scale-x-[0.94]",
+        className,
+      )}
     >
       {children}
-      {animate && (
-        <motion.div
-          aria-hidden
-          style={{ opacity: shade }}
-          className="pointer-events-none absolute inset-0 z-30 rounded-[inherit] bg-black"
-        />
-      )}
-    </motion.section>
+    </section>
   );
 }
 
 /**
  * One card in the module stack. It pins near the top so the next card can
  * slide over it, but never lower than the point where its whole body sits
- * above the sticky bar, so a tall card on a short phone still shows every line.
+ * above the sticky bar, so a tall card on a short phone still shows every
+ * line. Measured against the stable viewport, and only again when the width
+ * changes, so the phone's address bar cannot move it mid-scroll.
  */
 export function PinCard({ index, className, children }: { index: number; className?: string; children: React.ReactNode }) {
   const ref = React.useRef<HTMLLIElement>(null);
@@ -174,15 +226,18 @@ export function PinCard({ index, className, children }: { index: number; classNa
     const element = ref.current;
     if (!element) return;
     const BAR = 104; // the sticky bar and a little air
-    const measure = () => setTop(Math.min(20 + index * 14, window.innerHeight - BAR - element.offsetHeight));
+    let viewport = stableViewportHeight();
+    let width = window.innerWidth;
+    const measure = () => setTop(Math.min(20 + index * 14, viewport - BAR - element.offsetHeight));
     measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(element);
-    window.addEventListener("resize", measure);
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("resize", measure);
+    const onResize = () => {
+      if (window.innerWidth === width) return; // the address bar, not a real resize
+      width = window.innerWidth;
+      viewport = stableViewportHeight();
+      measure();
     };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
   }, [index]);
 
   return (
