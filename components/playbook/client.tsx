@@ -696,6 +696,13 @@ export function JobDoctor() {
             >
               {d.cta} — {inr(PLAYBOOK.price)} <span aria-hidden>→</span>
             </EnrollLink>
+            {"bundle" in item && item.bundle ? (
+              <BundleGate>
+                <a href={`#${PLAYBOOK.bundle.id}`} className="mt-3 block text-center text-[14px] font-semibold text-white/80 underline decoration-[#FFC21A] decoration-2 underline-offset-4">
+                  {PLAYBOOK.bundle.doctorNudge} ↓
+                </a>
+              </BundleGate>
+            ) : null}
           </div>
         ) : (
           <div className="grid h-full min-h-[14rem] place-items-center text-center">
@@ -707,5 +714,45 @@ export function JobDoctor() {
         )}
       </div>
     </div>
+  );
+}
+
+/* ─── Bundle ────────────────────────────────────────────────────────────── */
+
+const BUNDLE_CLOSES = Date.parse(PLAYBOOK.bundle.closesAt);
+
+/** Renders its children until the sprint's enrolment closes (checked in the browser). */
+export function BundleGate({ children }: { children: React.ReactNode }) {
+  const now = useNow();
+  if (now !== null && now >= BUNDLE_CLOSES) return null;
+  return <>{children}</>;
+}
+
+export function BundleLink({ location, className, children }: { location: string; className?: string; children: React.ReactNode }) {
+  return (
+    <a
+      href={PLAYBOOK.bundle.paymentUrl}
+      onClick={() => trackCustom("enroll_click", { location, offer: false, product: "playbook_pow_bundle" })}
+      className={className}
+    >
+      {children}
+    </a>
+  );
+}
+
+export function BrochureLink({ location, className }: { location: string; className?: string }) {
+  return (
+    <a
+      href={PLAYBOOK.bundle.brochurePdf}
+      target="_blank"
+      rel="noopener"
+      onClick={() => trackCustom("brochure_download", { location, product: "building_proof_of_work" })}
+      className={className}
+    >
+      <svg viewBox="0 0 20 20" aria-hidden className="size-[18px] shrink-0" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+        <path d="M10 3v10m0 0l-4-4m4 4l4-4M4 16h12" />
+      </svg>
+      {PLAYBOOK.bundle.brochureLabel}
+    </a>
   );
 }

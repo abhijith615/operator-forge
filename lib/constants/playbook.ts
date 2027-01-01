@@ -18,7 +18,7 @@ export const PLAYBOOK = {
    * The Razorpay payment page for ₹1,499. While it is null, every Enroll
    * button opens WhatsApp with an enrolment message instead.
    */
-  paymentUrl: null as string | null,
+  paymentUrl: "https://rzp.io/rzp/N37Jqqu" as string | null,
 
   /**
    * The discount pop-up, the rolling top banner and the sticky bar's offer
@@ -31,7 +31,7 @@ export const PLAYBOOK = {
     percent: 20,
     price: 1199,
     /** The Razorpay payment page for the offer price. Null: WhatsApp, quoting the code. */
-    paymentUrl: null as string | null,
+    paymentUrl: "https://rzp.io/rzp/c3yEPqi" as string | null,
     /** Wednesday 7 January 2027, end of day in India. */
     endsAt: "2027-01-07T23:59:59+05:30",
   } as {
@@ -91,6 +91,7 @@ export const PLAYBOOK = {
         diagnosis:
           "Past experience isn't the only proof. A short, company-specific Proof of Work project shows a startup what you can do before they hire you.",
         modules: [4],
+        bundle: true,
       },
       {
         id: "reach",
@@ -222,7 +223,7 @@ export const PLAYBOOK = {
           "Research a startup's business, growth and hiring potential.",
           "Explore platforms such as Entrackr, Inc42 and LinkedIn.",
         ],
-        outcome: "A researched list of 40 target startups.",
+        outcome: "A researched list of 20 target startups.",
         shots: [
           { src: "/playbook/entrackr.webp", alt: "Entrackr, a news site tracking Indian startup funding" },
           { src: "/playbook/inc42.webp", alt: "Inc42 Datalabs, a startup database" },
@@ -375,6 +376,47 @@ export const PLAYBOOK = {
     ],
     turn: "Not another course to simply watch and forget.",
     punch: "A system you can actually execute.",
+  },
+
+  /**
+   * The Playbook + Building Proof of Work sprint bundle, shown under the price
+   * card. It hides itself in the browser once `closesAt` passes (the sprint
+   * starts on 15 Feb 2027), so nobody can buy a cohort that has begun.
+   */
+  bundle: {
+    id: "bundle",
+    paymentUrl: "https://rzp.io/rzp/hUlnGY6G",
+    price: 6198,
+    playbookPrice: 1199,
+    sprintPrice: 4999,
+    closesAt: "2027-02-14T23:59:59+05:30",
+    brochurePdf: "/playbook/building-proof-of-work-brochure.pdf",
+    brochureLabel: "Download the sprint brochure (PDF)",
+    eyebrow: "Bundle offer",
+    trust: ["One-time payment", "Live online sessions", "Playbook access included"],
+    h3a: "Don't just learn it.",
+    h3em: "Build your proof of work, live.",
+    name: "Building Proof of Work: Startup Career Transition Sprint",
+    sub: "Two weeks to move into a startup role, with real work that proves you can do it.",
+    facts: [
+      { k: "Dates", v: "15–28 Feb 2027 · Online" },
+      { k: "Live", v: "8 sessions + 1 expert AMA" },
+      { k: "Timing", v: "Mon, Wed, Fri 8–9:30 PM and Sun 10 AM–12 PM" },
+      { k: "Effort", v: "13 hrs live + 6–10 hrs of your own project work" },
+    ],
+    outcomesLabel: "What you walk away with",
+    outcomes: [
+      "A role-specific proof of work, on a real problem",
+      "A framework you can reuse to build proof of work for any role",
+      "A curated list of startups that hire for your target role",
+      "A personalised hiring manager outreach strategy",
+    ],
+    audience: "For working professionals with 1–5 years of experience. Freshers can join too.",
+    playbookLabel: "The Startup Job Playbook",
+    sprintLabel: "Building Proof of Work sprint",
+    cta: "Get the bundle",
+    note: "The sprint builds your portfolio and job readiness. It does not guarantee employment.",
+    doctorNudge: "Want to build it live, with feedback? See the Proof of Work bundle",
   },
 
   pricing: {

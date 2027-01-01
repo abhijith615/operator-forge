@@ -6,6 +6,9 @@ import { LogoMark } from "@/components/brand/logo";
 import { Marquee } from "@/components/motion/marquee";
 import { MetaPixelEvent } from "@/components/offer/meta-pixel";
 import {
+  BrochureLink,
+  BundleGate,
+  BundleLink,
   Counter,
   CurriculumLink,
   DiscountPopup,
@@ -136,8 +139,8 @@ function Bands() {
  * The reassurance line under an Enroll button. Only true statements: the
  * secure-checkout item appears once a Razorpay payment link is set.
  */
-function Trust({ tone, className }: { tone: "dark" | "light"; className?: string }) {
-  const items = [...(P.paymentUrl ? [P.trust.checkout] : []), ...P.trust.items];
+function Trust({ tone, className, list = P.trust.items }: { tone: "dark" | "light"; className?: string; list?: readonly string[] }) {
+  const items = [...(P.paymentUrl ? [P.trust.checkout] : []), ...list];
   return (
     <ul className={cn("flex flex-wrap gap-x-3 gap-y-1 text-[13px] font-semibold", tone === "dark" ? "text-white/70" : "text-[#4A4436]", className)}>
       {items.map((item) => (
@@ -153,7 +156,7 @@ function Trust({ tone, className }: { tone: "dark" | "light"; className?: string
 /* ─── Page ──────────────────────────────────────────────────────────────── */
 
 export default function StartupJobPlaybookPage() {
-  const { hero, problem, compare, roles, modules, ai, examples, support, fit, instructor, toolkit, pricing, faq, final } = P;
+  const { hero, problem, compare, roles, modules, ai, examples, support, fit, instructor, toolkit, bundle, pricing, faq, final } = P;
   const roleTones = [
     "bg-[#FFC21A] text-[#0B0B09] border-[#0B0B09]",
     "bg-[#0B0B09] text-white border-[#0B0B09]",
@@ -768,6 +771,69 @@ export default function StartupJobPlaybookPage() {
             </Reveal>
             <p className="mt-8 text-center text-[16px] leading-snug text-white/75 md:hidden">{pricing.line}</p>
           </div>
+
+          {/* The Playbook + live sprint bundle. Hidden once the sprint's enrolment closes. */}
+          <BundleGate>
+            <div id={bundle.id} className={cn(WRAP, "mt-16 scroll-mt-6 md:mt-24")}>
+              <Reveal className="overflow-hidden rounded-[30px] border-2 border-[#FFC21A] bg-[#FFC21A] text-[#0B0B09] md:grid md:grid-cols-[1.15fr_1fr]">
+                <div className="p-6 md:p-10">
+                  <p className={cn(EYEBROW, "inline-block rounded-full bg-[#0B0B09] px-3 py-1 text-[11px] text-[#FFC21A]")}>{bundle.eyebrow}</p>
+                  <h3 className="mt-4 text-[clamp(2rem,8.4vw,3.4rem)] leading-[0.98] font-black tracking-[-0.045em]">
+                    {bundle.h3a} <Em>{bundle.h3em}</Em>
+                  </h3>
+                  <p className="mt-4 text-[17px] leading-snug font-bold">{bundle.name}</p>
+                  <p className="mt-1 text-[16px] leading-snug">{bundle.sub}</p>
+                  <dl className="mt-6 grid gap-0 border-t-2 border-[#0B0B09]">
+                    {bundle.facts.map((fact) => (
+                      <div key={fact.k} className="grid grid-cols-[5.5rem_1fr] gap-3 border-b-2 border-[#0B0B09]/15 py-2.5 text-[15px] leading-snug">
+                        <dt className="font-mono text-[11px] font-semibold tracking-[0.16em] uppercase">{fact.k}</dt>
+                        <dd className="font-bold">{fact.v}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <p className="mt-5 font-mono text-[11px] font-semibold tracking-[0.16em] uppercase">{bundle.outcomesLabel}</p>
+                  <ul className="mt-2 grid gap-2">
+                    {bundle.outcomes.map((item) => (
+                      <li key={item} className="flex gap-3 text-[16px] leading-snug font-medium">
+                        <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-[#0B0B09] text-[#FFC21A]">
+                          <Check className="size-3" />
+                        </span>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-5 text-[14px] leading-snug font-semibold">{bundle.audience}</p>
+                </div>
+
+                <div className="m-2 flex flex-col justify-center rounded-[24px] bg-[#0B0B09] p-6 text-white md:m-3 md:p-8">
+                  <ul className="grid gap-2 text-[15px]">
+                    <li className="flex justify-between gap-4 border-b border-white/15 pb-2">
+                      <span className="text-white/80">{bundle.playbookLabel}</span>
+                      <b>{inr(bundle.playbookPrice)}</b>
+                    </li>
+                    <li className="flex justify-between gap-4 border-b border-white/15 pb-2">
+                      <span className="text-white/80">{bundle.sprintLabel}</span>
+                      <b>{inr(bundle.sprintPrice)}</b>
+                    </li>
+                  </ul>
+                  <p className="mt-5 text-[13px] font-semibold tracking-[0.14em] text-white/60 uppercase">Bundle price</p>
+                  <p className="mt-1 text-[60px] leading-[0.85] font-black tracking-[-0.06em] text-[#FFC21A]">{inr(bundle.price)}</p>
+                  <BundleLink
+                    location="bundle"
+                    className="mt-6 flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-[#FFC21A] px-5 text-[17px] font-extrabold text-[#0B0B09] transition-transform active:translate-y-[2px]"
+                  >
+                    {bundle.cta} — {inr(bundle.price)} <Arrow />
+                  </BundleLink>
+                  <Trust tone="dark" list={bundle.trust} className="mt-3 justify-center" />
+                  <BrochureLink
+                    location="bundle"
+                    className="mt-5 inline-flex items-center justify-center gap-2 py-1 text-[15px] font-semibold text-white underline decoration-[#FFC21A] decoration-2 underline-offset-[5px]"
+                  />
+                  <p className="mt-4 text-center text-[12px] leading-snug text-white/55">{bundle.note}</p>
+                </div>
+              </Reveal>
+            </div>
+          </BundleGate>
         </StackSection>
 
         {/* ── FAQ ────────────────────────────────────────────────────── */}
